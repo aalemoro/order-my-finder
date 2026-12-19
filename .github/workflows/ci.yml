@@ -10,6 +10,10 @@ on:
         description: Also build and test on macOS
         type: boolean
         default: true
+      print_screens:
+        description: Print the drawn screens to the log (base64)
+        type: boolean
+        default: false
 
 jobs:
   linux:
@@ -25,7 +29,7 @@ jobs:
         run: swift test
 
   macos:
-    name: Engine on macOS
+    name: Engine and app on macOS
     if: github.event_name == 'workflow_dispatch' && inputs.macos
     runs-on: macos-15
     steps:
@@ -36,3 +40,21 @@ jobs:
         run: swift build
       - name: Test
         run: swift test
+      - name: Draw the screens
+        run: |
+          swift run OrderMyFinderApp --screenshots Tests/OrderMyFinderCoreTests/Fixtures/messy-desktop.json screens
+          ls -l screens
+      - name: Print the screens
+        if: inputs.print_screens
+        run: |
+          for file in screens/*.png; do
+            shasum -a 256 "$file"
+            echo "-----BEGIN $file-----"
+            base64 -b 76 -i "$file"
+            echo "-----END $file-----"
+          done
+      - name: Wrap the app
+        run: |
+          make app
+          ls -l "build/Order My Finder.app/Contents/MacOS" "build/Order My Finder.app/Contents/Resources"
+          codesign --verify --verbose "build/Order My Finder.app"
