@@ -63,11 +63,11 @@ final class TokenizerTests: XCTestCase {
     }
 
     func testWhatCountsAsOnePiece() {
-        XCTAssertTrue(Scanner.isAtomic(directoryName: "Rota", childNames: [".git", "Sources"]))
-        XCTAssertTrue(Scanner.isAtomic(directoryName: "Verto", childNames: ["Verto.xcodeproj"]))
-        XCTAssertTrue(Scanner.isAtomic(directoryName: "Keynote talk.key", childNames: []))
-        XCTAssertTrue(Scanner.isAtomic(directoryName: "thesis", childNames: ["thesis.Rproj", "data"]))
-        XCTAssertFalse(Scanner.isAtomic(directoryName: "Bocconi", childNames: ["Exams", "notes.pdf"]))
+        XCTAssertTrue(FolderScanner.isAtomic(directoryName: "Rota", childNames: [".git", "Sources"]))
+        XCTAssertTrue(FolderScanner.isAtomic(directoryName: "Verto", childNames: ["Verto.xcodeproj"]))
+        XCTAssertTrue(FolderScanner.isAtomic(directoryName: "Keynote talk.key", childNames: []))
+        XCTAssertTrue(FolderScanner.isAtomic(directoryName: "thesis", childNames: ["thesis.Rproj", "data"]))
+        XCTAssertFalse(FolderScanner.isAtomic(directoryName: "Bocconi", childNames: ["Exams", "notes.pdf"]))
     }
 
     func testPaths() {

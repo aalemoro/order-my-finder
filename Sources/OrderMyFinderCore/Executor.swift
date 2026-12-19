@@ -162,7 +162,7 @@ public struct Executor {
             switch step.kind {
             case .createFolder:
                 if let contents = try? fileManager.contentsOfDirectory(atPath: step.from),
-                   contents.allSatisfy({ Scanner.ignoredNames.contains($0) }) {
+                   contents.allSatisfy({ FolderScanner.ignoredNames.contains($0) }) {
                     try? fileManager.removeItem(atPath: step.from)
                 }
             case .move, .trash:

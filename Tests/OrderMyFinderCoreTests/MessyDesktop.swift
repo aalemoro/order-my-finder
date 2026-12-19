@@ -72,7 +72,7 @@ final class MessyDesktop {
     static let owner = Memory(ignoredWords: ["Mario Rossi"])
 
     func snapshot() -> Snapshot {
-        Scanner().scan(inboxes: inboxes, anchors: anchors)
+        FolderScanner().scan(inboxes: inboxes, anchors: anchors)
     }
 
     func duplicates() -> [DuplicateGroup] {

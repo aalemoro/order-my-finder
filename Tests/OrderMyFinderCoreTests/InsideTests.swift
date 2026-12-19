@@ -30,7 +30,7 @@ final class InsideTests: XCTestCase {
     }
 
     private func plan() -> Plan {
-        InsideTidier().plan(folder: folder, snapshot: Scanner().scan(inboxes: [], anchors: [folder]))
+        InsideTidier().plan(folder: folder, snapshot: FolderScanner().scan(inboxes: [], anchors: [folder]))
     }
 
     private func destination(_ plan: Plan, _ name: String) -> String? {
@@ -86,7 +86,7 @@ final class InsideTests: XCTestCase {
         for name in ["scan a.pdf", "scan b.pdf", "scan c.pdf", "scan d.pdf"] {
             try Data(name.utf8).write(to: URL(fileURLWithPath: Paths.join(scans, name)))
         }
-        let plan = InsideTidier().plan(folder: scans, snapshot: Scanner().scan(inboxes: [], anchors: [scans]))
+        let plan = InsideTidier().plan(folder: scans, snapshot: FolderScanner().scan(inboxes: [], anchors: [scans]))
         XCTAssertEqual(plan.proposals, [])
     }
 

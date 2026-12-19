@@ -126,7 +126,7 @@ func ready() -> (Settings, Memory) {
 }
 
 func makePlan(_ settings: Settings, _ memory: Memory) -> (Plan, Snapshot) {
-    let snapshot = Scanner().scan(inboxes: settings.inboxes, anchors: settings.anchors)
+    let snapshot = FolderScanner().scan(inboxes: settings.inboxes, anchors: settings.anchors)
     let duplicates = DuplicateFinder().find(inboxes: settings.inboxes, anchors: settings.anchors)
     let config = Sorter.Config(inboxes: settings.inboxes, anchors: settings.anchors)
     return (Planner(config: config, memory: memory).plan(snapshot: snapshot, duplicates: duplicates), snapshot)
@@ -220,7 +220,7 @@ case "inside":
     guard arguments.positional.count == 1 else { fail("usage: omf inside FOLDER [--yes]") }
     let folder = Paths.normalize(arguments.positional[0])
     let memory = loadMemory()
-    let snapshot = Scanner().scan(inboxes: [], anchors: [folder])
+    let snapshot = FolderScanner().scan(inboxes: [], anchors: [folder])
     let plan = InsideTidier(memory: memory).plan(folder: folder, snapshot: snapshot)
     if plan.proposals.isEmpty {
         print("Nothing to tidy inside \(Paths.name(folder)).")
@@ -242,7 +242,7 @@ case "learn":
     var memory = loaded
     let item = Paths.normalize(arguments.positional[0])
     let folder = Paths.normalize(arguments.positional[1])
-    let snapshot = Scanner().scan(inboxes: settings.inboxes, anchors: settings.anchors)
+    let snapshot = FolderScanner().scan(inboxes: settings.inboxes, anchors: settings.anchors)
     let sorter = Sorter(snapshot: snapshot, config: Sorter.Config(inboxes: settings.inboxes, anchors: settings.anchors), memory: memory)
     let features = sorter.features(of: item)
     if features.isEmpty { fail("\(item) is not one of the loose items, or its name has no words to learn from") }

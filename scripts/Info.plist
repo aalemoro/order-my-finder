@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Order My Finder</string>
+    <key>CFBundleDisplayName</key>
+    <string>Order My Finder</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.aalemoro.ordo</string>
+    <key>CFBundleExecutable</key>
+    <string>OrderMyFinder</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Order My Finder reads your Desktop to propose where loose files belong, and moves them only when you say so.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Order My Finder reads your Downloads to propose where loose files belong, and moves them only when you say so.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Order My Finder reads your Documents to learn how you organise your folders.</string>
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
+</dict>
+</plist>

@@ -42,11 +42,11 @@ public struct DuplicateFinder {
         func walk(_ directory: String, hidden: Bool) -> Signature {
             var total = Signature(files: 0, bytes: 0)
             let names = (try? fileManager.contentsOfDirectory(atPath: directory)) ?? []
-            for name in names.sorted() where !Scanner.ignoredNames.contains(name) {
+            for name in names.sorted() where !FolderScanner.ignoredNames.contains(name) {
                 let path = Paths.join(directory, name)
                 guard let attributes = try? fileManager.attributesOfItem(atPath: path),
                       let type = attributes[.type] as? FileAttributeType else { continue }
-                let childHidden = hidden || !Scanner.isVisible(name)
+                let childHidden = hidden || !FolderScanner.isVisible(name)
                 if type == .typeDirectory {
                     let below = walk(path, hidden: childHidden)
                     signatures[path] = below
@@ -71,7 +71,7 @@ public struct DuplicateFinder {
 
         let anchorSet = Set(anchors)
         func isLoose(_ path: String) -> Bool {
-            inboxes.contains(Paths.parent(path)) && !anchorSet.contains(path) && Scanner.isVisible(Paths.name(path))
+            inboxes.contains(Paths.parent(path)) && !anchorSet.contains(path) && FolderScanner.isVisible(Paths.name(path))
         }
         func underAnchor(_ path: String) -> Bool {
             anchors.contains { Paths.isInside(path, $0) }

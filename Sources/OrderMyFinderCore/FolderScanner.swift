@@ -24,7 +24,7 @@ public struct PlainTextExtractor: TextExtractor {
 }
 
 /// Walks the inboxes and the main folders and returns a snapshot of them.
-public struct Scanner {
+public struct FolderScanner {
     /// Files the system or Finder keeps for itself. Never listed, never moved.
     public static let ignoredNames: Set<String> = [
         ".DS_Store", ".localized", "Icon\r", ".Trash", ".TemporaryItems", ".Spotlight-V100",
@@ -75,7 +75,7 @@ public struct Scanner {
 
         func walk(_ directory: String, depth: Int) {
             guard let names = try? fileManager.contentsOfDirectory(atPath: directory) else { return }
-            for name in names.sorted() where Scanner.isVisible(name) {
+            for name in names.sorted() where FolderScanner.isVisible(name) {
                 let path = Paths.join(directory, name)
                 guard let attributes = try? fileManager.attributesOfItem(atPath: path),
                       let type = attributes[.type] as? FileAttributeType else { continue }
@@ -83,7 +83,7 @@ public struct Scanner {
                 if type == .typeDirectory {
                     let childNames = (try? fileManager.contentsOfDirectory(atPath: path)) ?? []
                     let atomic = !anchorSet.contains(path)
-                        && (Scanner.isAtomic(directoryName: name, childNames: childNames) || depth + 1 >= maxDepth)
+                        && (FolderScanner.isAtomic(directoryName: name, childNames: childNames) || depth + 1 >= maxDepth)
                     nodes.append(Node(path: path, isDirectory: true, isAtomic: atomic, size: 0, modified: modified))
                     if !atomic { walk(path, depth: depth + 1) }
                 } else if type == .typeRegular {
