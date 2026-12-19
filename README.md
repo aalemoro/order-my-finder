@@ -191,7 +191,7 @@ swift test         # 48 tests
 - `Sources/omf`: the command line.
 - `Sources/OrderMyFinderApp`: the SwiftUI app (macOS only).
 - `Tests/OrderMyFinderCoreTests/Fixtures/messy-desktop.json`: the synthetic desktop.
-  Every name in it is made up.
+  The files are empty stand-ins and the person it belongs to does not exist.
 - `design/`: the icon and the script that draws it.
 
 ## License
