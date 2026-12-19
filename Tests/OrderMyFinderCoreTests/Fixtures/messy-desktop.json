@@ -1,0 +1,385 @@
+{
+ "anchors": [
+  "Desktop/Bocconi",
+  "Desktop/Personal",
+  "Desktop/Jobs",
+  "Desktop/CVs",
+  "Desktop/ISOs",
+  "Desktop/Projects",
+  "Desktop/Research Assistant"
+ ],
+ "inboxes": [
+  "Desktop",
+  "Downloads"
+ ],
+ "entries": [
+  {
+   "path": "Desktop/Bocconi/Macroeconomics/Lecture 03 IS-LM.pdf",
+   "content": "1 0 0 0\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Macroeconomics/macro_problem_set_2.pdf",
+   "content": "1 0 0 1\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Macroeconomics/Macro debate notes.docx",
+   "content": "1 0 0 2\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Macroeconomics/exchange rate regimes slides.pptx",
+   "content": "1 0 0 3\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Mathematics/maths_exam_2025_06.pdf",
+   "content": "1 0 0 4\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Mathematics/Advanced Mathematics syllabus.pdf",
+   "content": "1 0 0 5\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Mathematics/calculus exercises 4.pdf",
+   "content": "1 0 0 6\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Computer Science/lab01.py",
+   "content": "1 0 0 7\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Computer Science/lab02.py",
+   "content": "1 0 0 8\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Computer Science/Programming exam mock.pdf",
+   "content": "1 0 0 9\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Exams/Exam_2025_06_10.pdf",
+   "content": "1 0 1 0\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Exams/mock exam accounting.pdf",
+   "content": "1 0 1 1\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Exams/Exam rules.pdf",
+   "content": "1 0 1 2\n"
+  },
+  {
+   "path": "Desktop/Bocconi/Diploma/diploma liceo scan.pdf",
+   "content": "1 0 1 3\n"
+  },
+  {
+   "path": "Desktop/Personal/passport scan.jpg",
+   "content": "1 0 1 4\n"
+  },
+  {
+   "path": "Desktop/Personal/lease contract Milano.pdf",
+   "content": "1 0 1 5\n"
+  },
+  {
+   "path": "Desktop/Personal/health insurance card.pdf",
+   "content": "1 0 1 6\n"
+  },
+  {
+   "path": "Desktop/Jobs/Cover Letter - Goldman Sachs.pdf",
+   "content": "1 0 1 7\n"
+  },
+  {
+   "path": "Desktop/Jobs/Cover_Letter_KPMG_Audit.pdf",
+   "content": "1 0 1 8\n"
+  },
+  {
+   "path": "Desktop/Jobs/KPMG offer letter.pdf",
+   "content": "1 0 1 9\n"
+  },
+  {
+   "path": "Desktop/Jobs/HSBC job simulation notes.docx",
+   "content": "1 0 2 0\n"
+  },
+  {
+   "path": "Desktop/CVs/Rossi_CV_2026.pdf",
+   "content": "1 0 2 1\n"
+  },
+  {
+   "path": "Desktop/CVs/CV_finance_London.pdf",
+   "content": "1 0 2 2\n"
+  },
+  {
+   "path": "Desktop/CVs/CV research.pdf",
+   "content": "1 0 2 3\n"
+  },
+  {
+   "path": "Desktop/ISOs/ubuntu-24.04-desktop-amd64.iso",
+   "content": "1 0 2 4\n"
+  },
+  {
+   "path": "Desktop/ISOs/Win11_24H2_Italian_x64.iso",
+   "content": "1 0 2 5\n"
+  },
+  {
+   "path": "Desktop/Projects/Rota/.git/HEAD",
+   "content": "ref: refs/heads/main\n"
+  },
+  {
+   "path": "Desktop/Projects/Rota/Package.swift",
+   "content": "1 0 2 7\n"
+  },
+  {
+   "path": "Desktop/Projects/Rota/Sources/Rota/main.swift",
+   "content": "1 0 2 8\n"
+  },
+  {
+   "path": "Desktop/Projects/Verto/.git/HEAD",
+   "content": "ref: refs/heads/main\n"
+  },
+  {
+   "path": "Desktop/Projects/Verto/Verto.xcodeproj/project.pbxproj",
+   "content": "1 0 3 0\n"
+  },
+  {
+   "path": "Desktop/Research Assistant/COI/COI_extraction_results_3.xlsx",
+   "content": "1 0 3 1\n"
+  },
+  {
+   "path": "Desktop/Research Assistant/COI/COI_extraction_results_5.xlsx",
+   "content": "1 0 3 2\n"
+  },
+  {
+   "path": "Desktop/Research Assistant/COI/COI_scores.xlsx",
+   "content": "1 0 3 3\n"
+  },
+  {
+   "path": "Desktop/Research Assistant/COI/COI codebook.docx",
+   "content": "1 0 3 4\n"
+  },
+  {
+   "path": "Desktop/Research Assistant/Earnings announcements/Earnings_announcements_2024.xlsx",
+   "content": "1 0 3 5\n"
+  },
+  {
+   "path": "Desktop/Research Assistant/Earnings announcements/earnings_linker.py",
+   "content": "1 0 3 6\n"
+  },
+  {
+   "path": "Desktop/macro/ps3 solutions.pdf",
+   "content": "1 0 3 7\n"
+  },
+  {
+   "path": "Desktop/macro/IS-LM graph.png",
+   "content": "1 0 3 8\n"
+  },
+  {
+   "path": "Desktop/adv math/linear algebra notes.pdf",
+   "content": "1 0 3 9\n"
+  },
+  {
+   "path": "Desktop/mocks/mock 1.pdf",
+   "content": "1 0 4 0\n"
+  },
+  {
+   "path": "Desktop/mocks/mock 2.pdf",
+   "content": "1 0 4 1\n"
+  },
+  {
+   "path": "Desktop/Computer Programming/exercise1.py",
+   "content": "1 0 4 2\n"
+  },
+  {
+   "path": "Desktop/Computer Programming/exercise2.py",
+   "content": "1 0 4 3\n"
+  },
+  {
+   "path": "Desktop/LSE/lse_analysis.R",
+   "content": "d <- read.csv('lse_panel.csv')\nsummary(lm(y ~ x, d))\n"
+  },
+  {
+   "path": "Desktop/LSE/lse_panel.csv",
+   "content": "firm,year,y,x\n1,2020,0.1,0.2\n"
+  },
+  {
+   "path": "Desktop/LSE/LSE regression table.docx",
+   "content": "1 0 4 6\n"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567/main.py",
+   "content": "print('assignment')\n"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567/report.pdf",
+   "content": "REPORT-BYTES"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567 2/main.py",
+   "content": "print('assignment')\n"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567 2/report.pdf",
+   "content": "REPORT-BYTES"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567 3/main.py",
+   "content": "print('assignment')\n"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567 3/report.pdf",
+   "content": "REPORT-BYTES"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567 3/notes.txt",
+   "content": "late additions\n"
+  },
+  {
+   "path": "Desktop/Exam_2025_12_16/q1.pdf",
+   "content": "1 0 5 4\n"
+  },
+  {
+   "path": "Desktop/.RData",
+   "content": "RDX3\nbinary-ish\n"
+  },
+  {
+   "path": "Desktop/.Rhistory",
+   "content": "setwd(\"~/Desktop/LSE\")\nd <- read.csv(\"lse_panel.csv\")\nsource(\"lse_analysis.R\")\n"
+  },
+  {
+   "path": "Desktop/AOS.pdf",
+   "content": "AOS first document"
+  },
+  {
+   "path": "Desktop/AOS 2.pdf",
+   "content": "AOS a different document"
+  },
+  {
+   "path": "Desktop/Rossi_CV.pdf",
+   "content": "CV-BYTES-1"
+  },
+  {
+   "path": "Desktop/ROSSI_MARIO_CV.pdf",
+   "content": "CV-BYTES-2"
+  },
+  {
+   "path": "Desktop/Mario Rossi Cover Letter Capital.pdf",
+   "content": "1 0 6 1\n"
+  },
+  {
+   "path": "Desktop/Rossi_Cover_Letter_HSBC_Investment.pdf",
+   "content": "1 0 6 2\n"
+  },
+  {
+   "path": "Desktop/COI_extraction_results_6.xlsx",
+   "content": "1 0 6 3\n"
+  },
+  {
+   "path": "Desktop/COI_results_7.html",
+   "content": "1 0 6 4\n"
+  },
+  {
+   "path": "Desktop/COI_scores_reviewed.xlsx",
+   "content": "1 0 6 5\n"
+  },
+  {
+   "path": "Desktop/Earnings_announcements.xlsx",
+   "content": "1 0 6 6\n"
+  },
+  {
+   "path": "Desktop/Earnings_announcement_list_v1.xlsx",
+   "content": "1 0 6 7\n"
+  },
+  {
+   "path": "Desktop/Screenshot 2026-12-18 at 6.29.11 PM.png",
+   "content": "1 0 6 8\n"
+  },
+  {
+   "path": "Desktop/Screenshot 2026-12-18 at 6.48.07 PM.png",
+   "content": "1 0 6 9\n"
+  },
+  {
+   "path": "Desktop/Screenshot 2026-12-18 at 7.13.40 PM.png",
+   "content": "1 0 7 0\n"
+  },
+  {
+   "path": "Desktop/Screenshot 2026-12-18 at 8.07.57 PM.png",
+   "content": "1 0 7 1\n"
+  },
+  {
+   "path": "Desktop/Mario_Rossi_1234567.zip",
+   "content": "1 0 7 2\n"
+  },
+  {
+   "path": "Desktop/Rossi_1234567_submission.zip",
+   "content": "ZIP-BYTES-SAME"
+  },
+  {
+   "path": "Desktop/Rossi_1234567_submission (1).zip",
+   "content": "ZIP-BYTES-SAME"
+  },
+  {
+   "path": "Desktop/Exam.pdf",
+   "content": "1 0 7 5\n"
+  },
+  {
+   "path": "Desktop/Exam_2025_12_16_SOLVED.zip",
+   "content": "1 0 7 6\n"
+  },
+  {
+   "path": "Desktop/~$nors_vs_transplants_plot.docx",
+   "content": "1 0 7 7\n"
+  },
+  {
+   "path": "Desktop/301909043599.pdf",
+   "content": "1 0 7 8\n"
+  },
+  {
+   "path": "Desktop/301909043599.stcodes",
+   "content": "1 0 7 9\n"
+  },
+  {
+   "path": "Desktop/mario.py",
+   "content": "1 0 8 0\n"
+  },
+  {
+   "path": "Desktop/Advanced_Mathematics_course_EN.txt",
+   "content": "Advanced Mathematics. Linear algebra, calculus, optimization.\n"
+  },
+  {
+   "path": "Desktop/BFIS_Tabella_3_campione_653.xlsx",
+   "content": "1 0 8 2\n"
+  },
+  {
+   "path": "Desktop/2027 Cooperator Fee & Reimbursement Disclosure.pdf",
+   "content": "1 0 8 3\n"
+  },
+  {
+   "path": "Desktop/CT Endorsement Letter.pdf",
+   "content": "1 0 8 4\n"
+  },
+  {
+   "path": "Desktop/Cluely 2.1.47-universal.dmg",
+   "content": "1 0 8 5\n"
+  },
+  {
+   "path": "Desktop/.DS_Store",
+   "content": "x"
+  },
+  {
+   "path": "Downloads/ubuntu-25.10-desktop-amd64.iso",
+   "content": "1 0 8 7\n"
+  },
+  {
+   "path": "Downloads/Rossi_CV.pdf",
+   "content": "CV-BYTES-1"
+  },
+  {
+   "path": "Downloads/paper_regulatory_fragmentation.pdf",
+   "content": "1 0 8 9\n"
+  },
+  {
+   "path": "Downloads/Zoom.pkg",
+   "content": "1 0 9 0\n"
+  },
+  {
+   "path": "Downloads/Unconfirmed 4821.crdownload",
+   "content": "1 0 9 1\n"
+  }
+ ]
+}
