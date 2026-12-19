@@ -14,6 +14,10 @@ on:
         description: Print the drawn screens to the log (base64)
         type: boolean
         default: false
+      print_app:
+        description: Print the wrapped app to the log (zip, base64)
+        type: boolean
+        default: false
 
 jobs:
   linux:
@@ -58,3 +62,13 @@ jobs:
           make app
           ls -l "build/Order My Finder.app/Contents/MacOS" "build/Order My Finder.app/Contents/Resources"
           codesign --verify --verbose "build/Order My Finder.app"
+      - name: Print the app
+        if: inputs.print_app
+        run: |
+          cd build
+          zip -r -y -X app.zip "Order My Finder.app"
+          shasum -a 256 app.zip
+          file "Order My Finder.app/Contents/MacOS/OrderMyFinder"
+          echo "-----BEGIN app.zip-----"
+          base64 -b 76 -i app.zip
+          echo "-----END app.zip-----"
