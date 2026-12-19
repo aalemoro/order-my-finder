@@ -1,6 +1,6 @@
 APP = build/Order My Finder.app
 
-.PHONY: build test app run clean icon
+.PHONY: build test app run clean icon screens
 
 build:
 	swift build
@@ -25,6 +25,11 @@ run: app
 # Redraws design/logo.svg, design/logo.png and the iconset (needs: pip install playwright pillow).
 icon:
 	python3 design/gen_icon.py
+
+# Redraws the pictures in docs/ from the app's own screens, over the synthetic desktop the tests use.
+screens:
+	swift run OrderMyFinderApp --screenshots Tests/OrderMyFinderCoreTests/Fixtures/messy-desktop.json build/screens
+	python3 scripts/frame_screens.py build/screens docs
 
 clean:
 	rm -rf .build build

@@ -127,9 +127,10 @@ enum Fingerprint {
         #endif
     }
 
-    /// The fingerprint of a file, read in chunks. Nil when the file cannot be read.
+    /// The fingerprint of a file, read in chunks. Nil when the file cannot be read,
+    /// or is only in iCloud: a file that was not read is never called a duplicate.
     static func ofFile(atPath path: String) -> String? {
-        guard let handle = FileHandle(forReadingAtPath: path) else { return nil }
+        guard LocalFile.isOnDisk(path), let handle = FileHandle(forReadingAtPath: path) else { return nil }
         defer { try? handle.close() }
         #if canImport(CryptoKit)
         var hasher = SHA256()

@@ -20,7 +20,8 @@ final class DocumentTextExtractor: TextExtractor {
 
     func text(atPath path: String, ext: String, size: Int64) -> String? {
         if let text = plain.text(atPath: path, ext: ext, size: size) { return text }
-        guard ["pdf", "docx", "doc", "rtf", "odt"].contains(ext), size > 0, size <= 20_000_000 else { return nil }
+        guard ["pdf", "docx", "doc", "rtf", "odt"].contains(ext), size > 0, size <= 20_000_000,
+              LocalFile.isOnDisk(path) else { return nil }
         if !always.contains(Paths.parent(path)) {
             lock.lock()
             let allowed = budget > 0

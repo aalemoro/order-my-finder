@@ -15,7 +15,7 @@ public struct PlainTextExtractor: TextExtractor {
     public init() {}
 
     public func text(atPath path: String, ext: String, size: Int64) -> String? {
-        guard PlainTextExtractor.extensions.contains(ext), size <= 2_000_000,
+        guard PlainTextExtractor.extensions.contains(ext), size <= 2_000_000, LocalFile.isOnDisk(path),
               let handle = FileHandle(forReadingAtPath: path) else { return nil }
         defer { try? handle.close() }
         guard let data = try? handle.read(upToCount: 20_000), !data.isEmpty else { return nil }
