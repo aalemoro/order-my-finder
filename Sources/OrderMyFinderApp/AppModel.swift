@@ -155,6 +155,10 @@ final class AppModel: ObservableObject {
         (trash + moves).filter { !unchecked.contains($0.item) }
     }
 
+    var selectedDuplicates: [Proposal] {
+        duplicates.filter { !unchecked.contains($0.item) }
+    }
+
     var selectedInside: [Proposal] {
         insidePlan.proposals.filter { !unchecked.contains($0.item) }
     }
@@ -323,6 +327,11 @@ final class AppModel: ObservableObject {
 
     func tidy() {
         run(selected)
+        look()
+    }
+
+    func tidyDuplicates() {
+        run(selectedDuplicates)
         look()
     }
 

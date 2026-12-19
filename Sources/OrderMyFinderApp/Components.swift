@@ -221,6 +221,13 @@ struct FolderHeading: View {
 
     private var exists: Bool { FileManager.default.fileExists(atPath: folder) }
 
+    /// "Desktop/Bocconi/" for the folder Desktop/Bocconi/Exams: where it is, said quietly.
+    private var parentPath: String {
+        let shown = model.show(folder)
+        guard let slash = shown.lastIndex(of: "/") else { return "" }
+        return String(shown[...slash])
+    }
+
     var body: some View {
         HStack(spacing: 8) {
             if exists {
@@ -231,10 +238,17 @@ struct FolderHeading: View {
                     .foregroundColor(Theme.muted)
                     .frame(width: 20, height: 20)
             }
-            Text(model.show(folder))
-                .font(.system(size: 13, weight: .semibold))
-                .lineLimit(1)
-                .truncationMode(.head)
+            HStack(spacing: 0) {
+                Text(parentPath)
+                    .font(.system(size: 13))
+                    .foregroundColor(Theme.muted)
+                    .lineLimit(1)
+                    .truncationMode(.head)
+                Text(Paths.name(folder))
+                    .font(.system(size: 13, weight: .semibold))
+                    .lineLimit(1)
+                    .layoutPriority(1)
+            }
             if !exists {
                 Text("new folder")
                     .font(.system(size: 12))
@@ -255,6 +269,8 @@ struct ProposalRow: View {
     @EnvironmentObject var model: AppModel
     let proposal: Proposal
     var offersOtherPlaces = true
+    /// Show where the item is, not only its name: for copies, the place is the point.
+    var showsPath = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -267,7 +283,7 @@ struct ProposalRow: View {
             .accessibilityLabel(model.isIncluded(proposal.item) ? "Included" : "Left out")
 
             FileIcon(path: proposal.item)
-            Text(Paths.name(proposal.item))
+            Text(showsPath ? model.show(proposal.item) : Paths.name(proposal.item))
                 .font(.system(size: 13))
                 .lineLimit(1)
                 .truncationMode(.middle)
@@ -348,7 +364,9 @@ struct Scrolling<Content: View>: View {
                 content
                 Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            // A minimum of zero lets the frame be shorter than its content, which is then cut off
+            // at the bottom, the way a scroll view shows only its first screenful.
+            .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .topLeading)
             .clipped()
         } else {
             ScrollView { content }

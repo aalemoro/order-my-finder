@@ -296,18 +296,21 @@ struct DuplicatesScreen: View {
 
     var body: some View {
         ScreenHeader(title: "Duplicates", summary: summary) {
-            Button(model.tidyTitle) { model.tidy() }
-                .buttonStyle(PrimaryButtonStyle())
-                .disabled(model.selected.isEmpty || model.isWorking)
+            Button(model.selectedDuplicates.count == 1 ? "Move 1 copy to the Trash" : "Move \(model.selectedDuplicates.count) copies to the Trash") {
+                model.tidyDuplicates()
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(model.selectedDuplicates.isEmpty || model.isWorking)
         }
         Rule()
+        if let notice = model.notice { NoticeBar(text: notice) }
         if model.duplicates.isEmpty {
             EmptyMessage(title: "No duplicates", detail: "Two files with similar names are not duplicates. Only identical content counts, and only loose copies are offered for the Trash.")
         } else {
             Scrolling {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(model.duplicates, id: \.item) { proposal in
-                        ProposalRow(proposal: proposal, offersOtherPlaces: false)
+                        ProposalRow(proposal: proposal, offersOtherPlaces: false, showsPath: true)
                     }
                 }
                 .padding(.trailing, 28)
