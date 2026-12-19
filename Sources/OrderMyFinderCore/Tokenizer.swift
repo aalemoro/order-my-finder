@@ -10,8 +10,11 @@ public enum Tokenizer {
     ]
 
     public struct Run: Equatable {
+        /// Lowercase, without accents.
         public var text: String
         public var isDigits: Bool
+        /// As written, without accents.
+        public var original: String
     }
 
     /// Splits text into lowercase runs of letters or digits. A run ends at any other
@@ -24,7 +27,8 @@ public enum Tokenizer {
 
         func flush() {
             guard !current.isEmpty else { return }
-            out.append(Run(text: String(current).lowercased(), isDigits: digits))
+            let original = String(current)
+            out.append(Run(text: original.lowercased(), isDigits: digits, original: original))
             current.removeAll(keepingCapacity: true)
         }
 
@@ -74,6 +78,16 @@ public enum Tokenizer {
         for run in runs(text) where !run.isDigits {
             let key = stem(run.text)
             if out[key] == nil { out[key] = run.text }
+        }
+        return out
+    }
+
+    /// Like `surfaceForms`, keeping capitals as written: "COI" stays "COI".
+    public static func writtenForms(_ text: String) -> [String: String] {
+        var out: [String: String] = [:]
+        for run in runs(text) where !run.isDigits {
+            let key = stem(run.text)
+            if out[key] == nil { out[key] = run.original }
         }
         return out
     }

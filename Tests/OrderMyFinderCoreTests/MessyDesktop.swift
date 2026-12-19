@@ -58,7 +58,7 @@ final class MessyDesktop {
             for name in (try? FileManager.default.contentsOfDirectory(atPath: directory)) ?? [] {
                 let path = Paths.join(directory, name)
                 var isDirectory: ObjCBool = false
-                FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory)
+                _ = FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory)
                 if isDirectory.boolValue { walk(path) } else { out.append(String(path.dropFirst(root.count + 1))) }
             }
         }

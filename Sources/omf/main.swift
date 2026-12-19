@@ -35,6 +35,9 @@ omf - tidy the Desktop, Downloads and Documents by learning the folders you alre
         Put back everything the last apply did.
   omf duplicates
         List loose files and folders that are byte-for-byte copies of something else.
+  omf inside FOLDER [--yes]
+        Tidy the inside of one folder: file loose files into its subfolders, and gather
+        files that share a word into a new subfolder. Without --yes it only shows the plan.
   omf learn ITEM FOLDER
         Remember that ITEM belongs in FOLDER. Similar items will follow.
   omf habit KIND trash|leave|move:FOLDER
@@ -212,6 +215,26 @@ case "duplicates":
         print("keep   \(Paths.display(group.keep, relativeTo: roots))")
         for path in group.remove { print("  copy \(Paths.display(path, relativeTo: roots))") }
     }
+
+case "inside":
+    guard arguments.positional.count == 1 else { fail("usage: omf inside FOLDER [--yes]") }
+    let folder = Paths.normalize(arguments.positional[0])
+    let memory = loadMemory()
+    let snapshot = Scanner().scan(inboxes: [], anchors: [folder])
+    let plan = InsideTidier(memory: memory).plan(folder: folder, snapshot: snapshot)
+    if plan.proposals.isEmpty {
+        print("Nothing to tidy inside \(Paths.name(folder)).")
+        break
+    }
+    if !arguments.yes {
+        print(PlanText.render(plan, roots: [folder]))
+        print("\nNothing was changed. Run again with --yes to do this.")
+        break
+    }
+    let (journal, skipped) = Executor().apply(plan.actionable(minimum: .medium))
+    do { try journal.save(to: journalPath) } catch { fail("the changes were made but the undo journal could not be written: \(error)") }
+    print("Moved \(journal.steps.filter { $0.kind == .move }.count) file(s). Undo with: omf undo")
+    for item in skipped { print("skipped \(item.item): \(item.why)") }
 
 case "learn":
     guard arguments.positional.count == 2 else { fail("usage: omf learn ITEM FOLDER") }

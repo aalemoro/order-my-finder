@@ -18,6 +18,8 @@ public enum Reason: Codable, Equatable {
     case needsHabit(ItemKind)
     case inProgress
     case uncertain
+    /// One of several files in the same folder that share a word: gathered into a subfolder.
+    case grouped(name: String, count: Int)
 }
 
 public struct Proposal: Codable, Equatable {
@@ -71,10 +73,12 @@ public struct Plan: Codable, Equatable {
 public struct Planner {
     public var config: Sorter.Config
     public var memory: Memory
+    public var neighbors: WordNeighbors?
 
-    public init(config: Sorter.Config, memory: Memory = Memory()) {
+    public init(config: Sorter.Config, memory: Memory = Memory(), neighbors: WordNeighbors? = nil) {
         self.config = config
         self.memory = memory
+        self.neighbors = neighbors
     }
 
     public func plan(snapshot: Snapshot, duplicates: [DuplicateGroup] = []) -> Plan {
@@ -90,7 +94,7 @@ public struct Planner {
 
         var sorterConfig = config
         sorterConfig.excluded = config.excluded.union(removed)
-        let sorter = Sorter(snapshot: snapshot, config: sorterConfig, memory: memory)
+        let sorter = Sorter(snapshot: snapshot, config: sorterConfig, memory: memory, neighbors: neighbors)
         let anchors = Set(config.anchors)
 
         for inbox in config.inboxes {

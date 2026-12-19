@@ -80,6 +80,8 @@ public enum PlanText {
             return "still downloading"
         case .uncertain:
             return "not sure where this belongs"
+        case .grouped(let name, let count):
+            return "one of \(count) files about \"\(name)\""
         }
     }
 }

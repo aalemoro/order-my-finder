@@ -69,6 +69,8 @@ public struct Sorter {
     static let looseLead = 0.15
     /// A remembered decision speaks for an item only when the item is this close to the one decided.
     static let memorySimilarity = 0.6
+    /// How much a word related in meaning counts, next to 1 for the word itself.
+    static let neighborWeight = 0.5
 
     private let snapshot: Snapshot
     private let ignored: Set<String>
@@ -82,8 +84,9 @@ public struct Sorter {
     private let documentFrequency: [String: Int]
     private let folderCount: Double
     private let corrections: [(chosen: String, rejected: String?, vector: Vector)]
+    private let neighbors: WordNeighbors?
 
-    public init(snapshot: Snapshot, config: Config, memory: Memory = Memory()) {
+    public init(snapshot: Snapshot, config: Config, memory: Memory = Memory(), neighbors: WordNeighbors? = nil) {
         var ignored = Set<String>()
         for word in config.ignoredWords.union(memory.ignoredWords) {
             for run in Tokenizer.runs(word) where !run.isDigits { ignored.insert(run.text) }
@@ -161,6 +164,7 @@ public struct Sorter {
         }
 
         self.snapshot = snapshot
+        self.neighbors = neighbors
         self.ignored = ignored
         self.mainFolders = main
         self.looseFolders = loose
@@ -185,14 +189,31 @@ public struct Sorter {
     /// Every folder the item could go to, best first.
     public func rank(_ itemPath: String) -> [Candidate] {
         guard let node = snapshot.node(itemPath) else { return [] }
-        let item = Sorter.weigh(
-            Sorter.itemVector(node, snapshot: snapshot, ignored: ignored), documentFrequency, folderCount)
+        var raw = Sorter.itemVector(node, snapshot: snapshot, ignored: ignored)
         let parent = Paths.parent(itemPath)
 
         var surface = Tokenizer.surfaceForms(node.name)
         var extraText = snapshot.children(of: itemPath).map(\.name).joined(separator: " ")
         if let text = snapshot.texts[itemPath] { extraText += " " + String(text.prefix(20_000)) }
         for (key, value) in Tokenizer.surfaceForms(extraText) where surface[key] == nil { surface[key] = value }
+
+        // A word no folder knows may still be close in meaning to one that a folder does know.
+        // That adds weak evidence: enough to suggest a folder, rarely enough to move anything.
+        if let neighbors {
+            for (key, value) in raw where key.hasPrefix("w:") && !key.hasPrefix("w:#") && documentFrequency[key] == nil {
+                let word = String(key.dropFirst(2))
+                var added = 0
+                for neighbor in neighbors.neighbors(of: surface[word] ?? word) where added < 3 {
+                    let stem = Tokenizer.stem(neighbor.word.lowercased())
+                    let neighborKey = "w:" + stem
+                    guard documentFrequency[neighborKey] != nil, raw[neighborKey] == nil else { continue }
+                    raw[neighborKey] = Sorter.neighborWeight * min(max(neighbor.strength, 0), 1) * value
+                    surface[stem] = "\(surface[word] ?? word) ~ \(neighbor.word.lowercased())"
+                    added += 1
+                }
+            }
+        }
+        let item = Sorter.weigh(raw, documentFrequency, folderCount)
 
         var out: [Candidate] = []
         for folder in mainFolders + looseFolders {
